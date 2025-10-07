@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickFix - Signup</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    form {
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+      background: #f9f9f9;
+      border-radius: 12px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+    }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, select {
+      width: 100%; padding: 10px; margin-top: 5px;
+      border: 1px solid #ccc; border-radius: 8px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background: #007bff; color: white;
+      border: none; border-radius: 8px;
+      cursor: pointer; font-size: 16px;
+    }
+    .btn:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>QuickFix</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Signup</a>
+      <a href="about.html">About Us</a>
+    </nav>
+  </header>
+
+  <section class="page">
+    <h2>Signup</h2>
+    <form id="signupForm">
+      <label for="role">Select Role</label>
+      <select id="role" required>
+        <option value="">-- Select --</option>
+        <option value="student">Student</option>
+        <option value="admin">Admin</option>
+        <option value="service">Service Man</option>
+      </select>
+
+      <div id="dynamicFields"></div>
+
+      <button type="submit" class="btn">Signup</button>
+    </form>
+  </section>
+
+  <script>
+    const roleSelect = document.getElementById("role");
+    const dynamicFields = document.getElementById("dynamicFields");
+
+    roleSelect.addEventListener("change", function () {
+      const role = this.value;
+      let fields = "";
+
+      if (role === "student") {
+        fields = `
+          <label>Name</label><input type="text" required>
+          <label>ID</label><input type="text" required>
+          <label>Phone Number</label><input type="tel" required>
+          <label>Email</label><input type="email" required>
+          <label>Password</label><input type="password" required>
+        `;
+      } else if (role === "admin") {
+        fields = `
+          <label>Name</label><input type="text" required>
+          <label>ID</label><input type="text" required>
+          <label>Email</label><input type="email" required>
+          <label>Password</label><input type="password" required>
+        `;
+      } else if (role === "service") {
+        fields = `
+          <label>Name</label><input type="text" required>
+          <label>ID</label><input type="text" required>
+          <label>Email</label><input type="email" required>
+          <label>Password</label><input type="password" required>
+        `;
+      }
+
+      dynamicFields.innerHTML = fields;
+    });
+  </script>
+</body>
+</html>

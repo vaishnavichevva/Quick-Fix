@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickFix - Your Complaint, Our Priority</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header>
+    <h1>QuickFix</h1>
+    <nav>
+      <a href="#hero" class="active">Home</a>
+      <a href="#features">Features</a>
+      <a href="#about">About Us</a>
+      <a href="#footer">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h2>Your Complaint, Our Priority</h2>
+      <p>QuickFix is your one-stop solution to register, track, and resolve complaints with ease. Fast, secure, and transparent.</p>
+      <a href="login.html" class="btn">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <h2>Why Choose QuickFix?</h2>
+    <div class="feature-container">
+      <div class="feature-card">
+        <h3>📢 Easy Filing</h3>
+        <p>Submit complaints with categories and images in just a few clicks.</p>
+      </div>
+      <div class="feature-card">
+        <h3>✅ Transparent Tracking</h3>
+        <p>Stay updated with real-time status and automatic notifications.</p>
+      </div>
+      <div class="feature-card">
+        <h3>⚡ Faster Resolution</h3>
+        <p>Admins assign tasks, service men resolve  quickly, you stay informed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="overlay"></div>
+    <div class="about-content">
+      <h2>About QuickFix</h2>
+      <p>Traditional complaint systems are slow and inefficient. QuickFix solves this by digitizing complaint filing, role-based management, and progress tracking — reducing delays and ensuring accountability.</p>
+      <a href="about.html" class="btn-secondary">Learn More</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <p>Made with &#10084;&#65039; by Team QuickFix</p>
+    <p>Contact: support@quickfix.com</p>
+  </footer>
+
+  <!-- Active Nav Highlight Script -->
+  <script>
+    const sections = document.querySelectorAll("section, footer");
+    const navLinks = document.querySelectorAll("nav a");
+
+    window.addEventListener("scroll", () => {
+      let current = "";
+
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 80; // adjust for navbar height
+        const sectionHeight = section.clientHeight;
+
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+          current = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.remove("active");
+        if (link.getAttribute("href").includes(current)) {
+          link.classList.add("active");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
